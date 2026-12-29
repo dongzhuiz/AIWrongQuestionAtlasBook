@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 错题图谱本 · Android 项目 | dongzhuiz</title>
+  <meta name="description" content="拍照录题，用通义千问识别题目与知识点，按薄弱程度安排逐题复习。浏览 Android 应用截图、设计取舍与 Java、FastAPI 源码。">
+  <meta property="og:image" content="https://dongzhuiz.github.io/AIWrongQuestionAtlasBook/site/book.webp">
+  <link rel="stylesheet" href="site/style.css">
+</head>
+<body>
+<header>
+  <nav class="wrap" aria-label="项目导航">
+    <a class="brand" href="./"><span class="mark" aria-hidden="true"></span>AI 错题图谱本</a>
+    <a class="tech-link" href="#engineering">技术实现</a>
+    <a class="code" href="https://github.com/dongzhuiz/AIWrongQuestionAtlasBook">GitHub 源码 ↗</a>
+  </nav>
+</header>
+<main>
+  <section class="hero wrap" aria-labelledby="title">
+    <div class="intro">
+      <p class="eyebrow">ANDROID APP &nbsp; / &nbsp; 学习工具</p>
+      <h1 id="title">AI 错题图谱本</h1>
+      <p class="lead">拍下错题，找出薄弱知识点。</p>
+      <p class="summary">用通义千问提取题目、答案和解析。学生核对后，将一道题关联到多个知识点，再根据掌握程度逐题复习。</p>
+      <div class="tools"><span>Java</span><span>SQLite</span><span>FastAPI</span><span>Qwen-VL</span></div>
+      <div class="choices" role="group" aria-label="切换应用截图">
+        <button data-view="book" aria-pressed="true">错题本</button>
+        <button data-view="graph" aria-pressed="false">知识图谱</button>
+        <button data-view="detail" aria-pressed="false">题目解析</button>
+        <button data-view="review" aria-pressed="false">逐题复习</button>
+      </div>
+      <p id="caption" aria-live="polite">查看每道题的掌握状态，跟踪整体巩固进度。</p>
+    </div>
+    <div class="stage">
+      <div class="phone rear" aria-hidden="true"><img src="site/graph.webp" alt=""></div>
+      <a class="phone front" href="site/book.webp" aria-label="放大当前截图">
+        <img src="site/book.webp" alt="错题本，显示巩固进度和六道数学题">
+      </a>
+      <small>模拟器实拍 · 示例题目 · 点击前图放大</small>
+    </div>
+  </section>
+  <section id="engineering">
+    <div class="wrap">
+      <p class="eyebrow">ENGINEERING</p>
+      <h2>从拍照录题到逐题复习</h2>
+      <div class="columns">
+        <article>
+          <h3>两次识别，中间由人核对</h3>
+          <p>先裁剪照片，用视觉模型提取题目和答案。用户修正文字后，再让文本模型参考已有知识点进行归类。代理不可用时可以手动填写。</p>
+          <a href="https://github.com/dongzhuiz/AIWrongQuestionAtlasBook/blob/main/server/qwen_client.py">查看模型调用 ↗</a>
+        </article>
+        <article>
+          <h3>一题多标签，统计时去重</h3>
+          <p>SQLite 关联表支持一题多知识点。选择先存入草稿，确认保存时统一写入错题、父子节点和关联。同一道题在同一分组只统计一次。</p>
+          <a href="https://github.com/dongzhuiz/AIWrongQuestionAtlasBook/blob/main/app/src/main/java/com/example/aiwrongquestionatlasbook/WrongQuestionDatabase.java">查看数据库实现 ↗</a>
+        </article>
+        <article>
+          <h3>让掌握程度决定复习顺序</h3>
+          <p>优先展示当天未评估的错题，按掌握程度从低到高排序。先看题目，再展开答案和解析。标记掌握程度后，首页和图谱同步更新。</p>
+          <a href="https://github.com/dongzhuiz/AIWrongQuestionAtlasBook/blob/main/app/src/main/java/com/example/aiwrongquestionatlasbook/QuestionDetailActivity.java">查看复习逻辑 ↗</a>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><a href="https://github.com/dongzhuiz">@dongzhuiz</a><a href="https://github.com/dongzhuiz/AIWrongQuestionAtlasBook#readme">运行项目 ↗</a></footer>
+<script>
+  const captions = {
+    book: '查看每道题的掌握状态，跟踪整体巩固进度。',
+    graph: '展开“导数与微分”，找到掌握程度较低的考点。',
+    detail: '对照正确答案和推导过程，数学公式支持离线排版。',
+    review: '先自己作答，再展开解析，按四档标记掌握程度。'
+  };
+  const buttons = document.querySelectorAll('.choices button');
+  const front = document.querySelector('.front');
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      const view = button.dataset.view;
+      for (const item of buttons) item.setAttribute('aria-pressed', item === button);
+      front.href = 'site/' + view + '.webp';
+      front.querySelector('img').src = front.href;
+      front.querySelector('img').alt = button.textContent + '界面';
+      document.querySelector('.rear img').src = view === 'book' ? 'site/graph.webp' : 'site/book.webp';
+      document.querySelector('#caption').textContent = captions[view];
+    });
+  }
+</script>
+</body>
+</html>
