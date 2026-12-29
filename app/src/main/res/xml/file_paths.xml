@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- 系统相机写入的临时文件 -->
+    <cache-path name="camera_temp" path="camera_temp/" />
+    <!-- 裁剪后的正式题目图片 -->
+    <files-path name="question_images" path="question_images/" />
+</paths>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Android 16+ 本地网络保护：debug 版本要访问电脑/局域网上的 AI 代理（10.0.2.2 等私有地址），
+         必须声明并运行时授权；release 使用 HTTPS 公网地址，不需要此权限。 -->
+    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
+
+    <!-- 仅 debug 构建：允许向本机/模拟器宿主上的 AI 代理发送明文 HTTP。
+         release 构建不合入这份清单，正式版必须使用 HTTPS。 -->
+    <application android:networkSecurityConfig="@xml/network_security_config" />
+</manifest>

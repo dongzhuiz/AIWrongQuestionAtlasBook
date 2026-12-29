@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- iOS 系统蓝为主色 -->
+    <color name="primary">#007AFF</color>
+    <color name="primary_dark">#0062CC</color>
+    <color name="primary_soft">#E5F1FF</color>
+
+    <!-- iOS 分组背景与卡片 -->
+    <color name="background">#F2F2F7</color>
+    <color name="card">#FFFFFF</color>
+    <color name="fill">#E9E9EB</color>
+    <color name="separator">#E5E5EA</color>
+
+    <!-- 文本层级 -->
+    <color name="text_primary">#1C1C1E</color>
+    <color name="text_secondary">#8E8E93</color>
+    <color name="text_tertiary">#C7C7CC</color>
+    <color name="tab_inactive">#8E8E93</color>
+
+    <!-- iOS 系统色 -->
+    <color name="white">#FFFFFF</color>
+    <color name="green">#34C759</color>
+    <color name="orange">#FF9500</color>
+    <color name="red">#FF3B30</color>
+    <color name="purple">#AF52DE</color>
+    <color name="teal">#5AC8FA</color>
+    <color name="pink">#FF2D55</color>
+    <color name="yellow">#FFCC00</color>
+    <color name="border">#E2E8F0</color>
+
+    <!-- 供旧资源继续编译的兼容色值 -->
+    <color name="secondary">#34C759</color>
+    <color name="bg">#F2F2F7</color>
+    <color name="bg_start">#EAF4FF</color>
+    <color name="bg_end">#F7FBFF</color>
+    <color name="card_bg">#FFFFFFFF</color>
+    <color name="accent_orange">#FF9500</color>
+    <color name="accent_orange_light">#FFCC00</color>
+</resources>

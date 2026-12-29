@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name">AI 错题图谱本</string>
+
+    <!-- 错题删除确认弹窗 -->
+    <string name="dialog_delete_title">删除这道错题？</string>
+    <string name="dialog_delete_message">删除后将无法恢复，确定要继续吗？</string>
+    <string name="dialog_cancel">取消</string>
+    <string name="dialog_confirm_delete">删除</string>
+
+    <!-- 页面文案 -->
+    <string name="wrong_book_subtitle">共 %1$d 道错题 · 点箭头看详情，长按删除</string>
+    <string name="tab_home">首页</string>
+    <string name="tab_wrong_book">错题本</string>
+    <string name="tab_settings">设置</string>
+
+    <!-- 首次启动引导 -->
+    <string name="onboarding_title">欢迎使用 AI 错题图谱本</string>
+    <string name="onboarding_message">1. 文字录入错题，选择学科和知识点\n2. 在错题详情标记四档掌握程度\n3. 首页查看今日进度，设置里调整目标和提醒</string>
+    <string name="onboarding_start">开始使用</string>
+</resources>

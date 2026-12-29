@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/nav_wrong_book"
+        android:icon="@android:drawable/ic_menu_edit"
+        android:title="我的错题本" />
+
+    <item
+        android:id="@+id/nav_graph"
+        android:icon="@android:drawable/ic_menu_mapmode"
+        android:title="知识图谱" />
+
+    <item
+        android:id="@+id/nav_stats"
+        android:icon="@android:drawable/ic_menu_sort_by_size"
+        android:title="学习数据统计" />
+
+    <item
+        android:id="@+id/nav_settings"
+        android:icon="@android:drawable/ic_menu_preferences"
+        android:title="偏好设置" />
+
+    <item
+        android:id="@+id/nav_about"
+        android:icon="@android:drawable/ic_menu_info_details"
+        android:title="关于我们" />
+
+</menu>

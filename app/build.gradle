@@ -1,0 +1,84 @@
+plugins {
+    alias(libs.plugins.android.application)
+}
+
+// 从 local.properties 读取 AI 代理配置（不进入版本库）：
+// debug 读取 AI_BASE_URL / AI_APP_TOKEN；release 只读取 HTTPS 的 AI_RELEASE_* ，默认留空。
+def localProps = new Properties()
+def localPropsFile = rootProject.file("local.properties")
+if (localPropsFile.exists()) {
+    localPropsFile.withInputStream { localProps.load(it) }
+}
+def localValue = { String key, String fallback ->
+    def value = localProps.getProperty(key)
+    return (value == null || value.trim().isEmpty()) ? fallback : value.trim()
+}
+def javaString = { String value ->
+    '"' + value.replace('\\', '\\\\').replace('"', '\\"') + '"'
+}
+
+android {
+    namespace 'com.example.aiwrongquestionatlasbook'
+    compileSdk {
+        version = release(37)
+    }
+
+    defaultConfig {
+        applicationId "com.example.aiwrongquestionatlasbook"
+        minSdk 28
+        targetSdk 37
+        versionCode 1
+        versionName "1.0"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+    buildTypes {
+        debug {
+            // 模拟器通过 10.0.2.2 访问电脑上的本地代理；真机改成电脑的局域网 IP
+            buildConfigField "String", "AI_BASE_URL",
+                    javaString(localValue("AI_BASE_URL", "http://10.0.2.2:8000"))
+            buildConfigField "String", "AI_APP_TOKEN",
+                    javaString(localValue("AI_APP_TOKEN", ""))
+        }
+        release {
+            optimization {
+                enable false
+            }
+            // 正式版必须 HTTPS；留空表示不启用 AI，退回手动填写
+            buildConfigField "String", "AI_BASE_URL",
+                    javaString(localValue("AI_RELEASE_BASE_URL", ""))
+            buildConfigField "String", "AI_APP_TOKEN",
+                    javaString(localValue("AI_RELEASE_APP_TOKEN", ""))
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+}
+
+dependencies {
+    implementation libs.androidx.activity.ktx
+    implementation libs.androidx.appcompat
+    implementation libs.androidx.constraintlayout
+    implementation libs.androidx.core.ktx
+    implementation libs.material
+
+    // 图片加载与 EXIF 方向
+    implementation libs.glide
+    annotationProcessor libs.glide.compiler
+    implementation libs.androidx.exifinterface
+
+    // 调用本地 AI 代理（HTTP + JSON）
+    implementation libs.okhttp
+    implementation libs.gson
+    implementation "ru.noties:jlatexmath-android:0.2.0"
+
+    testImplementation libs.junit
+    androidTestImplementation libs.androidx.espresso.core
+    androidTestImplementation libs.androidx.junit
+}
